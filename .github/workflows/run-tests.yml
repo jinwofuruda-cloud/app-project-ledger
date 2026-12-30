@@ -1,0 +1,22 @@
+name: app_project CI
+
+on:
+  push:
+    paths:
+      - "app_project/**"
+      - ".github/workflows/run-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Syntax check & unit tests
+        run: |
+          python3 -m py_compile app_project/app_project/*.py app_project/tests/*.py
+          PYTHONPATH=app_project python3 -m unittest discover -s app_project/tests -v
